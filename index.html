@@ -1,60 +1,304 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
-  <title>Portfolio – Γρηγόριος</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Γρηγόριος Λαγουδάκης | Ηλεκτρολόγος Μηχανικός ΕΜΠ</title>
+  <meta name="description" content="Portfolio και βιογραφικό του Γρηγόρη Λαγουδάκη, φοιτητή ΗΜΜΥ στο ΕΜΠ με κατεύθυνση Ενέργεια & Ηλεκτρομηχανική.">
+  <meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1B2D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://lagoudakis8.github.io/portfolio/">
 
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Γρηγόριος Λαγουδάκης | Ηλεκτρολόγος Μηχανικός ΕΜΠ">
+  <meta property="og:description" content="Σπουδές, projects και βιογραφικό. Κατεύθυνση Ενέργεια & Ηλεκτρομηχανική.">
+  <meta property="og:image" content="https://lagoudakis8.github.io/portfolio/assets/img/photo-cv.jpg">
+  <meta property="og:url" content="https://lagoudakis8.github.io/portfolio/">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Grigorios Lagoudakis",
+    "alternateName": "Γρηγόριος Λαγουδάκης",
+    "url": "https://lagoudakis8.github.io/portfolio/",
+    "image": "https://lagoudakis8.github.io/portfolio/assets/img/photo-cv.jpg",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "National Technical University of Athens" },
+    "knowsAbout": ["Electric power systems", "Electrical machines", "Renewable energy sources", "C++", "MIPS Assembly"],
+    "sameAs": ["https://github.com/lagoudakis8"]
+  }
+  </script>
+
+  <script>
+    /* Θέμα πριν τη φόρτωση, για να μην "αναβοσβήνει" */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/commissioner-greek-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="skip">Μετάβαση στο περιεχόμενο</a>
 
-    <header>
-  <h1>Γρηγόριος Λαγουδάκης</h1>
-  <p>Φοιτητής Σχολής Ηλεκτρολόγων Μηχανικών και Μηχανικών Υπολογιστών, Εθνικό Μετσόβιο Πολυτεχνείο
-  </p>
-</header>
+  <header class="bar" id="bar">
+    <a class="bar-brand" href="#top" data-bind="person.shortName">Γ. Λαγουδάκης</a>
 
-    <nav>
-      <a href="en/index.html">EN</a>
-    <a href="index.html">Αρχική</a>
-    <a href="studies.html">Σπουδές</a>
-    <a href="projects.html">Projects</a>
-    <a href="about.html">Σχετικά</a>
-  </nav>
+    <nav class="bar-nav" id="nav" aria-label="Κύρια πλοήγηση">
+      <a href="#studies" data-i18n="nav.studies">Σπουδές</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#tools" data-i18n="nav.tools">Εργαλεία</a>
+      <a href="#skills" data-i18n="nav.skills">Δεξιότητες</a>
+      <a href="#contact" data-i18n="nav.contact">Βιογραφικό & επαφή</a>
+    </nav>
 
-    <main class="home">
-
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Γρηγόριος Λαγουδάκης</h1>
-      <h2>
-        Φοιτητής Ηλεκτρολόγος Μηχανικός & Μηχανικός Υπολογιστών<br>
-        Εθνικό Μετσόβιο Πολυτεχνείο
-      </h2>
-      <p class="direction">
-        Κατεύθυνση: Ενέργεια & Ηλεκτρομηχανική
-      </p>
+    <div class="bar-actions">
+      <div class="seg" role="group" aria-label="Γλώσσα / Language">
+        <button type="button" data-lang="el" aria-pressed="true">ΕΛ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" data-i18n-aria="theme" aria-label="Αλλαγή θέματος">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="icon-btn kbd-btn" id="paletteBtn" data-i18n-aria="palette.open" aria-label="Γρήγορες ενέργειες">
+        <span class="kbd-label">Ctrl K</span>
+        <svg class="kbd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </button>
     </div>
+  </header>
 
-    <div class="hero-image">
-      <img src="me.jpg" alt="Φωτογραφία Γρηγόρη">
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1 class="hero-name">
+          <span data-bind="person.firstName">Γρηγόριος</span>
+          <span data-bind="person.lastName">Λαγουδάκης</span>
+        </h1>
+        <p class="hero-role"><span data-bind="person.role"></span>, <span data-bind="person.school"></span>.</p>
+        <p class="hero-intro" data-bind="person.intro"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="cv.html" data-cv-link data-i18n="cta.cv">Δες το βιογραφικό μου</a>
+          <a class="btn" href="#contact" data-i18n="cta.contact">Επικοινωνία</a>
+        </div>
+      </div>
+
+      <figure class="sheet" aria-labelledby="scopeTitle">
+        <div class="scope">
+          <div class="scope-head">
+            <h2 class="scope-title" id="scopeTitle" data-i18n="scope.title">Τριφασικό σύστημα 400 V, 50 Hz</h2>
+            <button type="button" class="scope-pause" id="scopePause" aria-pressed="false" data-i18n="scope.pause">Παύση</button>
+          </div>
+          <div class="scope-screens">
+            <canvas id="waves" class="scope-waves" role="img" data-i18n-aria="scope.wavesAria" aria-label="Κυματομορφές τάσεων των τριών φάσεων και ρεύμα της φάσης L1"></canvas>
+            <canvas id="phasors" class="scope-phasors" role="img" data-i18n-aria="scope.phasorsAria" aria-label="Διάγραμμα φασιθετών"></canvas>
+          </div>
+          <ul class="scope-legend" aria-hidden="true">
+            <li><i class="sw sw-l1"></i>L1</li>
+            <li><i class="sw sw-l2"></i>L2</li>
+            <li><i class="sw sw-l3"></i>L3</li>
+            <li><i class="sw sw-i"></i><span data-i18n="scope.current">Ρεύμα I₁</span></li>
+          </ul>
+          <div class="scope-controls">
+            <label class="ctl">
+              <span class="ctl-label"><span data-i18n="scope.pf">cosφ φορτίου</span> <output id="pfOut">0,85</output></span>
+              <input type="range" id="pf" min="0.5" max="1" step="0.01" value="0.85">
+            </label>
+            <label class="ctl">
+              <span class="ctl-label"><span data-i18n="scope.load">Ρεύμα φορτίου</span> <output id="iOut">40 A</output></span>
+              <input type="range" id="iLoad" min="0" max="100" step="1" value="40">
+            </label>
+            <div class="seg seg-small" role="group" data-i18n-aria="scope.loadType" aria-label="Είδος φορτίου">
+              <button type="button" data-load="lag" aria-pressed="true" data-i18n="scope.lag">Επαγωγικό</button>
+              <button type="button" data-load="lead" aria-pressed="false" data-i18n="scope.lead">Χωρητικό</button>
+            </div>
+          </div>
+          <dl class="readout" aria-live="polite">
+            <div><dt data-i18n="scope.P">Ενεργός P</dt><dd id="rP">—</dd></div>
+            <div><dt data-i18n="scope.Q">Άεργος Q</dt><dd id="rQ">—</dd></div>
+            <div><dt data-i18n="scope.S">Φαινόμενη S</dt><dd id="rS">—</dd></div>
+            <div><dt data-i18n="scope.phi">Γωνία φ</dt><dd id="rPhi">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- Πινακίδα σχεδίου -->
+        <figcaption class="titleblock">
+          <picture class="tb-photo">
+            <source srcset="assets/img/photo-site.webp" type="image/webp">
+            <img src="assets/img/photo-site.jpg" width="640" height="640" alt="" data-i18n-alt="photoAlt">
+          </picture>
+          <dl class="tb-grid">
+            <div class="tb-name"><dt data-i18n="tb.drawn">Σχεδίασε</dt><dd data-bind="person.name"></dd></div>
+            <div><dt data-i18n="tb.school">Σχολή</dt><dd data-bind="person.schoolShort"></dd></div>
+            <div><dt data-i18n="tb.track">Κατεύθυνση</dt><dd data-bind="person.track"></dd></div>
+            <div><dt data-i18n="tb.rev">Αναθεώρηση</dt><dd id="tbRev"></dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ ΣΠΟΥΔΕΣ ============ -->
+    <section class="section" id="studies" aria-labelledby="studiesH">
+      <header class="section-head">
+        <h2 id="studiesH" data-i18n="studies.title">Σπουδές</h2>
+        <p class="lede" id="studiesLede"></p>
+      </header>
+
+      <div class="mix" id="mix">
+        <div class="mix-bar" id="mixBar" role="group" data-i18n-aria="studies.mixAria" aria-label="Κατανομή μαθημάτων ανά περιοχή"></div>
+        <p class="mix-hint" data-i18n="studies.hint">Επίλεξε μια περιοχή για να φωτίσεις τα μαθήματά της.</p>
+      </div>
+
+      <div class="filters">
+        <div class="chips" id="areaChips" role="group" data-i18n-aria="studies.filterAria" aria-label="Φίλτρο περιοχής"></div>
+        <label class="search">
+          <span class="visually-hidden" data-i18n="studies.search">Αναζήτηση μαθήματος</span>
+          <input type="search" id="courseSearch" autocomplete="off" data-i18n-ph="studies.searchPh" placeholder="Αναζήτηση μαθήματος">
+        </label>
+      </div>
+      <p class="match-count" id="matchCount" aria-live="polite"></p>
+
+      <div class="studies">
+        <div class="timeline-wrap">
+          <h3 class="col-title" data-i18n="studies.core">Μαθήματα κορμού</h3>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="track">
+          <h3 class="col-title"><span data-i18n="studies.trackTitle">Κατεύθυνση</span>: <span data-bind="person.track"></span></h3>
+          <ul class="course-list" id="trackList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projectsH">
+      <header class="section-head">
+        <h2 id="projectsH" data-i18n="projects.title">Projects & εργασίες</h2>
+        <p class="lede" data-i18n="projects.lede">Εργασίες από τα μαθήματα. Πάτησε σε μία για να δεις τι έκανα.</p>
+      </header>
+      <div class="chips" id="projectChips" role="group" data-i18n-aria="projects.filterAria" aria-label="Φίλτρο projects"></div>
+      <ul class="projects" id="projectList"></ul>
+    </section>
+
+    <!-- ============ ΕΡΓΑΛΕΙΑ ============ -->
+    <section class="section" id="tools" aria-labelledby="toolsH">
+      <header class="section-head">
+        <h2 id="toolsH" data-i18n="tools.title">Εργαλεία μηχανικού</h2>
+        <p class="lede" data-i18n="tools.lede">Μικροί υπολογιστές που χρησιμοποιώ στις εργασίες μου. Δίνουν αποτέλεσμα αμέσως και δείχνουν τον τύπο που εφαρμόζουν.</p>
+      </header>
+
+      <div class="tools">
+        <div class="tabs" role="tablist" data-i18n-aria="tools.tabsAria" aria-label="Εργαλεία">
+          <button role="tab" id="tab-power" aria-controls="panel-power" aria-selected="true" data-i18n="tools.power">Τριφασική ισχύς</button>
+          <button role="tab" id="tab-pfc" aria-controls="panel-pfc" aria-selected="false" tabindex="-1" data-i18n="tools.pfc">Διόρθωση συντελεστή ισχύος</button>
+          <button role="tab" id="tab-motor" aria-controls="panel-motor" aria-selected="false" tabindex="-1" data-i18n="tools.motor">Ροπή & απόδοση κινητήρα</button>
+        </div>
+
+        <!-- Τριφασική ισχύς -->
+        <div class="panel" role="tabpanel" id="panel-power" aria-labelledby="tab-power">
+          <form class="calc" data-calc="power" novalidate>
+            <div class="fields">
+              <label><span data-i18n="f.vl">Πολική τάση V<sub>L</sub></span><span class="unit-in"><input name="v" type="text" inputmode="decimal" spellcheck="false" value="400"><span>V</span></span></label>
+              <label><span data-i18n="f.il">Ρεύμα γραμμής I<sub>L</sub></span><span class="unit-in"><input name="i" type="text" inputmode="decimal" spellcheck="false" value="32"><span>A</span></span></label>
+              <label><span data-i18n="f.pf">Συντελεστής ισχύος cosφ</span><span class="unit-in"><input name="pf" type="text" inputmode="decimal" spellcheck="false" value="0.9"><span></span></span></label>
+            </div>
+            <dl class="results" aria-live="polite"></dl>
+            <p class="formula"><span>P = √3 · V<sub>L</sub> · I<sub>L</sub> · cosφ</span><span>Q = √3 · V<sub>L</sub> · I<sub>L</sub> · sinφ</span><span>S = √3 · V<sub>L</sub> · I<sub>L</sub></span></p>
+          </form>
+        </div>
+
+        <!-- Διόρθωση cosφ -->
+        <div class="panel" role="tabpanel" id="panel-pfc" aria-labelledby="tab-pfc" hidden>
+          <form class="calc" data-calc="pfc" novalidate>
+            <div class="fields">
+              <label><span data-i18n="f.p">Ενεργός ισχύς P</span><span class="unit-in"><input name="p" type="text" inputmode="decimal" spellcheck="false" value="50"><span>kW</span></span></label>
+              <label><span data-i18n="f.pf1">Τωρινό cosφ₁</span><span class="unit-in"><input name="pf1" type="text" inputmode="decimal" spellcheck="false" value="0.75"><span></span></span></label>
+              <label><span data-i18n="f.pf2">Στόχος cosφ₂</span><span class="unit-in"><input name="pf2" type="text" inputmode="decimal" spellcheck="false" value="0.95"><span></span></span></label>
+              <label><span data-i18n="f.vl">Πολική τάση V<sub>L</sub></span><span class="unit-in"><input name="v" type="text" inputmode="decimal" spellcheck="false" value="400"><span>V</span></span></label>
+              <label><span data-i18n="f.f">Συχνότητα f</span><span class="unit-in"><input name="f" type="text" inputmode="decimal" spellcheck="false" value="50"><span>Hz</span></span></label>
+            </div>
+            <dl class="results" aria-live="polite"></dl>
+            <p class="formula"><span>Q<sub>C</sub> = P · (tanφ₁ − tanφ₂)</span><span>C<sub>Δ</sub> = Q<sub>C</sub> / (3 · ω · V<sub>L</sub>²)</span><span>C<sub>Y</sub> = Q<sub>C</sub> / (ω · V<sub>L</sub>²)</span></p>
+          </form>
+        </div>
+
+        <!-- Κινητήρας -->
+        <div class="panel" role="tabpanel" id="panel-motor" aria-labelledby="tab-motor" hidden>
+          <form class="calc" data-calc="motor" novalidate>
+            <div class="fields">
+              <label><span data-i18n="f.pout">Μηχανική ισχύς εξόδου</span><span class="unit-in"><input name="pout" type="text" inputmode="decimal" spellcheck="false" value="7.5"><span>kW</span></span></label>
+              <label><span data-i18n="f.pin">Ηλεκτρική ισχύς εισόδου</span><span class="unit-in"><input name="pin" type="text" inputmode="decimal" spellcheck="false" value="8.4"><span>kW</span></span></label>
+              <label><span data-i18n="f.n">Ταχύτητα n</span><span class="unit-in"><input name="n" type="text" inputmode="decimal" spellcheck="false" value="1455"><span>rpm</span></span></label>
+              <label><span data-i18n="f.poles">Αριθμός πόλων</span>
+                <select name="poles"><option>2</option><option selected>4</option><option>6</option><option>8</option></select>
+              </label>
+              <label><span data-i18n="f.f">Συχνότητα f</span><span class="unit-in"><input name="f" type="text" inputmode="decimal" spellcheck="false" value="50"><span>Hz</span></span></label>
+            </div>
+            <dl class="results" aria-live="polite"></dl>
+            <p class="formula"><span>T = P<sub>out</sub> / ω = 9550 · P<sub>out</sub>[kW] / n</span><span>η = P<sub>out</sub> / P<sub>in</sub></span><span>n<sub>s</sub> = 120 · f / p</span><span>s = (n<sub>s</sub> − n) / n<sub>s</sub></span></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ΔΕΞΙΟΤΗΤΕΣ ============ -->
+    <section class="section" id="skills" aria-labelledby="skillsH">
+      <header class="section-head">
+        <h2 id="skillsH" data-i18n="skills.title">Δεξιότητες</h2>
+      </header>
+      <div class="skills" id="skillGroups"></div>
+    </section>
+
+    <!-- ============ ΒΙΟΓΡΑΦΙΚΟ & ΕΠΑΦΗ ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contactH">
+      <header class="section-head">
+        <h2 id="contactH" data-i18n="contact.title">Βιογραφικό & επικοινωνία</h2>
+        <p class="lede" data-i18n="contact.lede">Το βιογραφικό ενημερώνεται μαζί με το site. Άνοιξέ το και αποθήκευσέ το ως PDF σε μία σελίδα Α4.</p>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="cv.html" data-cv-link data-i18n="contact.openCv">Άνοιγμα βιογραφικού</a>
+          <button type="button" class="btn" id="vcardBtn" data-i18n="contact.vcard">Αποθήκευση επαφής (vCard)</button>
+          <button type="button" class="btn" id="shareBtn" data-i18n="contact.share">Αντιγραφή συνδέσμου site</button>
+        </div>
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span data-bind="person.name"></span>. <span data-i18n="foot.updated">Τελευταία ενημέρωση</span> <span id="footRev"></span>.</p>
+    <p><a href="#top" data-i18n="foot.top">Επιστροφή στην αρχή</a></p>
+  </footer>
+
+  <!-- Λεπτομέρειες project -->
+  <dialog class="drawer" id="projectDialog" aria-labelledby="pdTitle">
+    <div class="drawer-inner">
+      <button type="button" class="drawer-close" data-close data-i18n-aria="close" aria-label="Κλείσιμο">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <div id="pdBody"></div>
     </div>
-  </section>
+  </dialog>
 
-  <section class="intro">
-    <p>
-      Είμαι φοιτητής ΗΜΜΥ με ενδιαφέρον στα ενεργειακά συστήματα,
-      τις ηλεκτρικές μηχανές και την ανάλυση ηλεκτρικών κυκλωμάτων.
-      Στο site αυτό καταγράφω την ακαδημαϊκή μου πορεία, τα μαθήματα
-      και τα projects μου.
-    </p>
-  </section>
+  <!-- Γρήγορες ενέργειες -->
+  <dialog class="palette" id="palette" aria-labelledby="paletteTitle">
+    <h2 class="visually-hidden" id="paletteTitle" data-i18n="palette.title">Γρήγορες ενέργειες</h2>
+    <input type="text" id="paletteInput" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" data-i18n-ph="palette.ph" placeholder="Πληκτρολόγησε μια ενέργεια ή ενότητα">
+    <ul id="paletteList" role="listbox"></ul>
+    <p class="palette-foot" data-i18n="palette.foot">↑↓ για επιλογή, Enter για εκτέλεση, Esc για κλείσιμο</p>
+  </dialog>
 
-  <section class="quick-links">
-    <a href="studies.html" class="button">Σπουδές</a>
-    <a href="projects.html" class="button">Projects</a>
-  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-</main>
+  <noscript><p class="noscript">Για την πλήρη εμπειρία ενεργοποίησε τη JavaScript. / Please enable JavaScript.</p></noscript>
 
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
