@@ -404,9 +404,15 @@ input[type="range"]::-moz-range-thumb {
 .tb-grid {
   margin: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 }
-.tb-grid > div { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--line); min-width: 0; }
+/* Κάθε κελί κρατάει χώρο για δύο γραμμές, ώστε η πινακίδα να έχει
+   το ίδιο ύψος σε ελληνικά και αγγλικά */
+.tb-grid > div {
+  padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--line); min-width: 0;
+  min-height: 4.6rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
 .tb-grid > div:nth-child(even) { border-left: 1px solid var(--line); }
 .tb-grid > div:nth-last-child(-n+2) { border-bottom: 0; }
 .tb-grid dt { font-size: 0.72rem; color: var(--muted); }
@@ -776,6 +782,11 @@ dialog { color: var(--ink); }
   .bar-nav a { padding: 0.35rem 0.45rem; font-size: 0.9rem; }
 }
 
+@media (min-width: 961px) and (max-width: 1239px) {
+  .scope-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .scope-controls .seg { grid-column: 1 / -1; justify-self: start; }
+}
+
 @media (max-width: 960px) {
   .bar-nav { display: none; }
   .bar-actions { margin-left: auto; }
@@ -799,6 +810,7 @@ dialog { color: var(--ink); }
   .readout div:nth-child(3) { border-left: 0; padding-left: 0; }
   .titleblock { grid-template-columns: 88px minmax(0, 1fr); }
   .tb-grid { grid-template-columns: 1fr; }
+  .tb-grid > div { min-height: 0; }
   .tb-grid > div:nth-child(even) { border-left: 0; }
   .tb-grid > div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
   .project-btn { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.2rem 0.25rem; }
