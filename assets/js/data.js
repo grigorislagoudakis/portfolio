@@ -12,7 +12,7 @@ window.SITE = {
   updated: "2026-12",
 
   /* Η διεύθυνση του site (για κοινοποίηση, vCard και QR) */
-  url: "https://lagoudakis8.github.io/portfolio/",
+  url: "https://grigorislagoudakis.github.io/portfolio/",
 
   person: {
     name: { el: "Γρηγόριος Λαγουδάκης", en: "Grigorios Lagoudakis" },
@@ -55,7 +55,7 @@ window.SITE = {
     email: "grigoris3lagoudakis@gmail.com",
     phone: "+30 698 434 4009",
     linkedin: "",         // π.χ. "https://www.linkedin.com/in/to-profil-sou"
-    github: "https://github.com/lagoudakis8",
+    github: "https://github.com/grigorislagoudakis",
     location: { el: "Αθήνα", en: "Athens, Greece" }
   },
 

@@ -26,7 +26,7 @@ title: { el: "Ελληνικός τίτλος", en: "English title" }
 - `person.email`, `person.phone`, `person.linkedin` (αν είναι κενά, απλώς δεν εμφανίζονται)
 - `person.studyPeriod`, π.χ. `{ el: "2021 – σήμερα", en: "2021 – present" }`
 - `updated`: ο μήνας τελευταίας ενημέρωσης, π.χ. `"2027-03"`
-- `url`: η διεύθυνση του site, αν δεν είναι `https://lagoudakis8.github.io/portfolio/`
+- `url`: η διεύθυνση του site, αν δεν είναι `https://grigorislagoudakis.github.io/portfolio/`
 
 ### Νέο project
 
@@ -35,7 +35,7 @@ title: { el: "Ελληνικός τίτλος", en: "English title" }
 ```js
 links: [
   { label: { el: "Αναφορά (PDF)", en: "Report (PDF)" }, url: "assets/docs/report.pdf" },
-  { label: { el: "Κώδικας", en: "Code" }, url: "https://github.com/lagoudakis8/..." }
+  { label: { el: "Κώδικας", en: "Code" }, url: "https://github.com/grigorislagoudakis/..." }
 ]
 ```
 
