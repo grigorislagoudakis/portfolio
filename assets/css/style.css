@@ -225,8 +225,8 @@ p { margin: 0; }
 }
 .icon-btn svg { width: 1.15rem; height: 1.15rem; }
 .icon-btn:hover { background: var(--mark); color: var(--mark-ink); }
-.kbd-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
-.kbd-icon { display: none; }
+.kbd-label { display: none; }
+.kbd-icon { display: block; }
 
 /* Διακόπτης δύο θέσεων (γλώσσα, είδος φορτίου) */
 .seg {
@@ -774,8 +774,6 @@ dialog { color: var(--ink); }
    ========================================================== */
 @media (max-width: 1080px) {
   .bar-nav a { padding: 0.35rem 0.45rem; font-size: 0.9rem; }
-  .kbd-label { display: none; }
-  .kbd-icon { display: block; }
 }
 
 @media (max-width: 960px) {

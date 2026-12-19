@@ -242,6 +242,8 @@
     $$("[data-cv-link]").forEach(function (a) { a.href = "cv.html" + (lang === "en" ? "?lang=en" : ""); });
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     $("#scopePause").textContent = u(scope.paused ? "scope.play" : "scope.pause");
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $("#paletteBtn").title = u("palette.open") + " (" + (mac ? "⌘K" : "Ctrl K") + ")";
   }
 
   function setLang(l) {
