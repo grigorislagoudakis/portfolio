@@ -683,6 +683,22 @@ dialog { color: var(--ink); }
 .lang-row span:last-child { color: var(--muted); font-size: 0.9rem; }
 
 /* ==========================================================
+   Εμπειρία & εθελοντισμός
+   ========================================================== */
+.exp-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.exp-list { list-style: none; margin: 0; padding: 0; border-top: var(--stroke) solid var(--line); }
+.exp-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--hair); }
+.exp-when { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.exp-role { font-weight: 680; font-size: 1.08rem; line-height: 1.3; }
+.exp-org { color: var(--ink-soft); margin-top: 0.15rem; }
+.exp-desc { color: var(--ink-soft); margin-top: 0.4rem; font-size: 0.96rem; max-width: 60ch; }
+.exp-kind { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.55rem; font-size: 0.8rem; color: var(--muted); }
+.exp-kind::before { content: ""; width: 8px; height: 8px; background: var(--k); }
+.exp-kind[data-kind="work"] { --k: var(--l1); }
+.exp-kind[data-kind="sport"] { --k: var(--mark); }
+.exp-kind[data-kind="volunteer"] { --k: var(--l3); }
+
+/* ==========================================================
    Επικοινωνία
    ========================================================== */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; align-items: start; }
@@ -770,6 +786,7 @@ dialog { color: var(--ink); }
   .studies { grid-template-columns: 1fr; }
   .calc { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -790,6 +807,7 @@ dialog { color: var(--ink); }
   .p-open { justify-self: start; }
   .skill-group + .skill-group { border-left: 0; padding-left: 0; border-top: 1px solid var(--hair); }
   .contact-list li { grid-template-columns: 1fr auto; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.3rem; }
   .contact-list .k { grid-column: 1 / -1; }
   .filters { flex-direction: column; align-items: stretch; }
   .search input { width: 100%; }

@@ -10,7 +10,7 @@
       back: "Επιστροφή στο site", print: "Αποθήκευση ως PDF",
       hint: "Στο παράθυρο εκτύπωσης διάλεξε «Αποθήκευση ως PDF», μέγεθος Α4 και απενεργοποίησε τις κεφαλίδες.",
       contact: "Επικοινωνία", profile: "Προφίλ", education: "Σπουδές", projects: "Projects & εργασίες",
-      skills: "Δεξιότητες", languages: "Γλώσσες", courses: "Μαθήματα κατεύθυνσης", web: "Portfolio",
+      skills: "Δεξιότητες", languages: "Γλώσσες", experience: "Εμπειρία", volunteering: "Εθελοντισμός", courses: "Μαθήματα κατεύθυνσης", web: "Portfolio",
       inProgress: "σε εξέλιξη", track: "Κατεύθυνση"
     },
     en: {
@@ -18,7 +18,7 @@
       back: "Back to site", print: "Save as PDF",
       hint: "In the print dialog choose “Save as PDF”, A4 paper, and turn off headers and footers.",
       contact: "Contact", profile: "Profile", education: "Education", projects: "Projects & coursework",
-      skills: "Skills", languages: "Languages", courses: "Specialisation courses", web: "Portfolio",
+      skills: "Skills", languages: "Languages", experience: "Experience", volunteering: "Volunteering", courses: "Specialisation courses", web: "Portfolio",
       inProgress: "in progress", track: "Specialisation"
     }
   };
@@ -52,7 +52,7 @@
     if (P.github) contact.push('<li><a href="' + esc(P.github) + '">' + esc(strip(P.github)) + "</a></li>");
     contact.push('<li><a href="' + esc(S.url) + '">' + esc(strip(S.url)) + "</a></li>");
 
-    var skills = S.skills.map(function (g) {
+    var skills = S.skills.filter(function (g) { return g.cv !== false; }).map(function (g) {
       return '<div class="side-block"><h3>' + esc(t(g.group)) + (g.note ? ' <span class="note">(' + esc(t(g.note)) + ")</span>" : "") + "</h3><ul>" +
         g.items.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("") + "</ul></div>";
     }).join("");
@@ -61,7 +61,10 @@
       return '<li><span>' + esc(t(x.name)) + '</span><span class="lvl">' + esc(t(x.level)) + "</span></li>";
     }).join("");
 
-    var trackEnergy = S.trackCourses.filter(function (c) { return c.area === "energy"; }).map(t);
+    var trackEnergy = (S.cvCourses && S.cvCourses.length ? S.cvCourses : S.trackCourses.filter(function (c) { return c.area === "energy"; })).map(t);
+    var vols = (S.volunteering || []).map(function (x) {
+      return '<li><span class="v-role">' + esc(t(x.role)) + '</span><span class="lvl">' + esc(t(x.org)) + ", " + esc(t(x.period)) + "</span></li>";
+    }).join("");
 
     var projects = S.projects.map(function (p) {
       return '<li class="proj"><div class="proj-head"><h3>' + esc(t(p.title)) + '</h3><span class="when">' + esc(t(p.semester)) + "</span></div>" +
@@ -69,6 +72,13 @@
     }).join("");
 
     var period = t(P.studyPeriod) || l.inProgress;
+
+    function entries(list) {
+      return (list || []).map(function (x) {
+        return '<li class="proj"><div class="proj-head"><h3>' + esc(t(x.role)) + '</h3><span class="when">' + esc(t(x.period)) + "</span></div>" +
+          '<p class="course">' + esc(t(x.org)) + "</p></li>";
+      }).join("");
+    }
 
     $("#cv").innerHTML =
       '<header class="cv-head">' +
@@ -81,6 +91,7 @@
           '<section><h2>' + l.contact + '</h2><ul class="contact">' + contact.join("") + "</ul></section>" +
           '<section><h2>' + l.skills + "</h2>" + skills + "</section>" +
           '<section><h2>' + l.languages + '</h2><ul class="langs">' + langs + "</ul></section>" +
+          (vols ? '<section><h2>' + l.volunteering + '</h2><ul class="langs vols">' + vols + "</ul></section>" : "") +
         "</aside>" +
         '<div class="main">' +
           '<section><h2>' + l.profile + '</h2><p class="profile">' + esc(t(P.profile)) + "</p></section>" +
@@ -90,6 +101,7 @@
             '<p><strong>' + esc(l.courses) + ":</strong> " + esc(trackEnergy.join(", ")) + ".</p></div>" +
           "</section>" +
           '<section><h2>' + l.projects + '</h2><ul class="projs">' + projects + "</ul></section>" +
+          ((S.experience || []).length ? '<section><h2>' + l.experience + '</h2><ul class="projs exp">' + entries(S.experience) + "</ul></section>" : "") +
         "</div>" +
       "</div>";
   }

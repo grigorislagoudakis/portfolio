@@ -15,7 +15,7 @@
       docTitle: "Γρηγόριος Λαγουδάκης | Ηλεκτρολόγος Μηχανικός ΕΜΠ",
       docDesc: "Portfolio και βιογραφικό του Γρηγόρη Λαγουδάκη, φοιτητή ΗΜΜΥ στο ΕΜΠ με κατεύθυνση Ενέργεια & Ηλεκτρομηχανική.",
       skip: "Μετάβαση στο περιεχόμενο",
-      "nav.studies": "Σπουδές", "nav.projects": "Projects", "nav.tools": "Εργαλεία", "nav.skills": "Δεξιότητες", "nav.contact": "Βιογραφικό & επαφή",
+      "nav.studies": "Σπουδές", "nav.projects": "Projects", "nav.tools": "Εργαλεία", "nav.skills": "Δεξιότητες", "nav.experience": "Εμπειρία", "nav.contact": "Βιογραφικό & επαφή",
       theme: "Αλλαγή θέματος (φωτεινό ή σκοτεινό)",
       "palette.open": "Μενού και γρήγορες ενέργειες",
       "cta.cv": "Δες το βιογραφικό μου", "cta.contact": "Επικοινωνία",
@@ -61,6 +61,8 @@
       "w.motorP": "Η ισχύς εξόδου δεν μπορεί να ξεπερνά την ισχύ εισόδου.",
       "w.motorN": "Η ταχύτητα είναι πάνω από τη σύγχρονη: η μηχανή λειτουργεί ως γεννήτρια.",
       "skills.title": "Δεξιότητες", "skills.languages": "Γλώσσες",
+      "exp.title": "Εμπειρία & εθελοντισμός", "exp.lede": "Πέρα από τις σπουδές: δουλειά, αγωνιστικό μπάσκετ και εθελοντική δράση.",
+      "exp.work": "Εμπειρία", "exp.volunteer": "Εθελοντισμός", "kind.work": "Εργασία", "kind.sport": "Αθλητισμός", "kind.volunteer": "Εθελοντισμός",
       "contact.title": "Βιογραφικό & επικοινωνία",
       "contact.lede": "Το βιογραφικό ενημερώνεται μαζί με το site. Άνοιξέ το και αποθήκευσέ το ως PDF σε μία σελίδα Α4.",
       "contact.openCv": "Άνοιγμα βιογραφικού", "contact.vcard": "Αποθήκευση επαφής (vCard)", "contact.share": "Αντιγραφή συνδέσμου site",
@@ -81,7 +83,7 @@
       docTitle: "Grigorios Lagoudakis | Electrical Engineering, NTUA",
       docDesc: "Portfolio and CV of Grigorios Lagoudakis, Electrical & Computer Engineering student at NTUA, specialising in Energy & Electromechanics.",
       skip: "Skip to content",
-      "nav.studies": "Studies", "nav.projects": "Projects", "nav.tools": "Tools", "nav.skills": "Skills", "nav.contact": "CV & contact",
+      "nav.studies": "Studies", "nav.projects": "Projects", "nav.tools": "Tools", "nav.skills": "Skills", "nav.experience": "Experience", "nav.contact": "CV & contact",
       theme: "Switch theme (light or dark)",
       "palette.open": "Menu and quick actions",
       "cta.cv": "View my CV", "cta.contact": "Contact",
@@ -127,6 +129,8 @@
       "w.motorP": "Output power can't exceed input power.",
       "w.motorN": "Speed is above synchronous: the machine is running as a generator.",
       "skills.title": "Skills", "skills.languages": "Languages",
+      "exp.title": "Experience & volunteering", "exp.lede": "Beyond my studies: work, competitive basketball and volunteering.",
+      "exp.work": "Experience", "exp.volunteer": "Volunteering", "kind.work": "Work", "kind.sport": "Sport", "kind.volunteer": "Volunteering",
       "contact.title": "CV & contact",
       "contact.lede": "My CV updates together with this site. Open it and save it as a one-page A4 PDF.",
       "contact.openCv": "Open CV", "contact.vcard": "Save contact (vCard)", "contact.share": "Copy site link",
@@ -719,6 +723,16 @@
     $("#skillGroups").innerHTML = html;
   }
 
+  function renderExperience() {
+    function item(x, kind) {
+      return '<li class="exp-item"><span class="exp-when">' + esc(t(x.period)) + '</span><div><p class="exp-role">' + esc(t(x.role)) +
+        '</p><p class="exp-org">' + esc(t(x.org)) + '</p>' + (x.desc ? '<p class="exp-desc">' + esc(t(x.desc)) + '</p>' : '') +
+        (kind !== "volunteer" ? '<span class="exp-kind" data-kind="' + kind + '">' + esc(u('kind.' + kind)) + '</span>' : '') + '</div></li>';
+    }
+    $("#expList").innerHTML = (S.experience || []).map(function (x) { return item(x, x.kind || "work"); }).join("");
+    $("#volList").innerHTML = (S.volunteering || []).map(function (x) { return item(x, "volunteer"); }).join("");
+  }
+
   function renderContact() {
     var P = S.person, items = [];
     if (P.email) items.push(["contact.email", '<a href="mailto:' + esc(P.email) + '">' + esc(P.email) + "</a>", P.email]);
@@ -809,6 +823,7 @@
       { label: u("nav.projects"), grp: go, run: function () { goTo("projects"); } },
       { label: u("nav.tools"), grp: go, run: function () { goTo("tools"); } },
       { label: u("nav.skills"), grp: go, run: function () { goTo("skills"); } },
+      { label: u("nav.experience"), grp: go, run: function () { goTo("experience"); } },
       { label: u("nav.contact"), grp: go, run: function () { goTo("contact"); } },
       { label: u("palette.cv"), grp: act, run: function () { location.href = "cv.html" + (lang === "en" ? "?lang=en" : ""); } },
       { label: u("palette.lang"), grp: act, run: function () { setLang(lang === "el" ? "en" : "el"); } },
@@ -894,6 +909,7 @@
     renderStudies();
     renderProjects();
     renderSkills();
+    renderExperience();
     renderContact();
     runAllCalcs();
     scope.update();
