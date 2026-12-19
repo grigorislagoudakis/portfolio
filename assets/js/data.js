@@ -52,8 +52,8 @@ window.SITE = {
     cvPhoto: "assets/img/photo-cv.jpg",
 
     /* ---- ΕΠΙΚΟΙΝΩΝΙΑ: συμπλήρωσε ό,τι θέλεις να φαίνεται ---- */
-    email: "",            // π.χ. "grigoris@example.com"
-    phone: "",            // π.χ. "+30 69xxxxxxxx"
+    email: "grigoris3lagoudakis@gmail.com",
+    phone: "+30 698 434 4009",
     linkedin: "",         // π.χ. "https://www.linkedin.com/in/to-profil-sou"
     github: "https://github.com/lagoudakis8",
     location: { el: "Αθήνα", en: "Athens, Greece" }
