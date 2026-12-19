@@ -54,7 +54,7 @@ window.SITE = {
     /* ---- ΕΠΙΚΟΙΝΩΝΙΑ: συμπλήρωσε ό,τι θέλεις να φαίνεται ---- */
     email: "grigoris3lagoudakis@gmail.com",
     phone: "+30 698 434 4009",
-    linkedin: "",         // π.χ. "https://www.linkedin.com/in/to-profil-sou"
+    linkedin: "https://www.linkedin.com/in/grigorios-lagoudakis/",
     github: "https://github.com/grigorislagoudakis",
     location: { el: "Αθήνα", en: "Athens, Greece" }
   },
