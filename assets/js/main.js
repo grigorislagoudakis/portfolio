@@ -28,7 +28,7 @@
       "scope.lag": "Επαγωγικό", "scope.lead": "Χωρητικό",
       "scope.P": "Ενεργός P", "scope.Q": "Άεργος Q", "scope.S": "Φαινόμενη S", "scope.phi": "Γωνία φ",
       photoAlt: "Φωτογραφία του Γρηγόρη Λαγουδάκη",
-      "tb.drawn": "Σχεδίασε", "tb.school": "Σχολή", "tb.track": "Κατεύθυνση", "tb.rev": "Αναθεώρηση",
+      "tb.drawn": "Σχεδιάστηκε από", "tb.school": "Σχολή", "tb.track": "Κατεύθυνση", "tb.rev": "Αναθεώρηση",
       "studies.title": "Σπουδές",
       "studies.lede": function (n) { return n.total + " μαθήματα στο πρόγραμμά μου: " + n.core + " κορμού σε δέκα εξάμηνα και " + n.track + " της κατεύθυνσης."; },
       "studies.mixAria": "Κατανομή μαθημάτων ανά περιοχή",
